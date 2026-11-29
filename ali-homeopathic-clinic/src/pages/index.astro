@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
+import L from '../components/L.astro';
+import { site, whatsappUrl } from '../data/site.js';
+---
+<Layout>
+  <Header />
+  <main>
+    <section class="hero-band">
+      <HeroBackdrop />
+      <div class="wrap hero">
+        <div class="hero__text">
+          <h1><L t={site.tagline} /></h1>
+          <p class="lead"><L t={site.intro} /></p>
+          <div class="actions">
+            <a class="btn btn--solid" href={site.phoneHref}><L t={{ ur: 'ابھی کال کریں', en: 'Call to book' }} /></a>
+            <a class="btn btn--outline" href={whatsappUrl} target="_blank" rel="noopener">
+              <WhatsAppIcon size={20} /> <L t={{ ur: 'واٹس ایپ پر پیغام بھیجیں', en: 'Message on WhatsApp' }} />
+            </a>
+          </div>
+        </div>
+        <aside class="card card--mint hours">
+          <h2><L t={{ ur: 'مشورے کے اوقات', en: 'Consultation hours' }} /></h2>
+          {site.hours.map((h) => (
+            <div class="hours__row"><span><L t={h.days} /></span><strong><L t={h.time} /></strong></div>
+          ))}
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section section--white">
+      <div class="wrap split">
+        <h2><L t={{ ur: 'کلینک کے بارے میں', en: 'About the clinic' }} /></h2>
+        <div class="prose">
+          <p><L t={site.about} /></p>
+          <div class="creds">
+            <p><strong><L t={site.doctor.name} /></strong></p>
+            <p><L t={site.doctor.qualifications} /></p>
+            <p class="creds__regs">
+              <span class="ltr">{site.doctor.registrations[0]}</span>
+              <span class="ltr">{site.doctor.registrations[1]}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <h2 class="section__title"><L t={{ ur: 'مشاورت کے شعبے', en: 'Areas of consultation' }} /></h2>
+        <div class="chips">
+          {site.conditions.map((c) => (
+            <div class="chip"><L t={c} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="wrap">
+        <h2 class="section__title"><L t={{ ur: 'خصوصی سہولات', en: 'Special care' }} /></h2>
+        <div class="grid">
+          {site.notices.map((n) => (
+            <article class="card">
+              <h3><L t={n.title} /></h3>
+              <p><L t={n.text} /></p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mint">
+      <div class="wrap">
+        <h2 class="section__title"><L t={{ ur: 'علاج کا طریقہ', en: 'What to expect' }} /></h2>
+        <ol class="steps">
+          {site.steps.map((s) => (
+            <li>
+              <h3><L t={s.title} /></h3>
+              <p><L t={s.text} /></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="visit" class="section">
+      <div class="wrap">
+        <h2 class="section__title"><L t={{ ur: 'رابطہ اور پتہ', en: 'Visit us' }} /></h2>
+        <div class="split split--top">
+          <div class="prose">
+            <p><strong><L t={{ ur: 'پتہ', en: 'Address' }} /></strong><br /><L t={site.address} /></p>
+            <p><strong><L t={{ ur: 'فون', en: 'Phone' }} /></strong><br /><a class="link ltr" href={site.phoneHref}>{site.phone}</a></p>
+            <p><strong><L t={{ ur: 'واٹس ایپ', en: 'WhatsApp' }} /></strong><br /><a class="link ltr" href={whatsappUrl} target="_blank" rel="noopener">{site.whatsappDisplay}</a></p>
+            <a class="btn btn--solid" href={site.mapsLink} target="_blank" rel="noopener"><L t={{ ur: 'گوگل میپس پر راستہ دیکھیں', en: 'Get directions on Google Maps' }} /></a>
+          </div>
+          <div class="card">
+            <h3><L t={{ ur: 'مشورے کے اوقات', en: 'Consultation hours' }} /></h3>
+            {site.hours.map((h) => (
+              <div class="hours__row"><span><L t={h.days} /></span><strong><L t={h.time} /></strong></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Scroll progress bar and hero parallax
+      var bar = document.createElement('div');
+      bar.className = 'progress';
+      document.body.appendChild(bar);
+      var heroBg = document.querySelector('.hero-bg');
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+          if (heroBg && !reduce) heroBg.style.setProperty('--sy', window.scrollY);
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Headline appears word by word (both languages)
+      if (!reduce) {
+        document.querySelectorAll('.hero h1 [data-l]').forEach(function (span) {
+          var words = span.textContent.trim().split(/\s+/);
+          span.innerHTML = words.map(function (w, i) {
+            return '<span class="word" style="animation-delay:' + (i * 90 + 150) + 'ms">' + w + '</span>';
+          }).join(' ');
+        });
+      }
+
+      // 3. Scroll reveal
+      if ('IntersectionObserver' in window) {
+        var els = document.querySelectorAll('.section__title, .chips .chip, .grid .card, .steps li, #about .split, #visit .split > *, .footer .wrap');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        els.forEach(function (el, i) {
+          el.classList.add('reveal');
+          el.style.setProperty('--d', ((i % 4) * 80) + 'ms');
+          io.observe(el);
+        });
+      }
+
+      // 4. Glow that follows the mouse in the hero
+      var band = document.querySelector('.hero-band');
+      if (band && !reduce) {
+        band.addEventListener('mousemove', function (e) {
+          var r = band.getBoundingClientRect();
+          band.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          band.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      }
+
+      // 5. 3D tilt on cards (mouse devices only)
+      if (!reduce && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.grid .card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.setProperty('--rx', (-y * 10) + 'deg');
+            card.style.setProperty('--ry', (x * 10) + 'deg');
+          });
+          card.addEventListener('mouseleave', function () {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

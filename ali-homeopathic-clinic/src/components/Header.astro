@@ -1,0 +1,19 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import L from './L.astro';
+import { site, whatsappUrl } from '../data/site.js';
+---
+<header class="wrap header">
+  <a class="header__name" href="#top"><L t={site.name} /></a>
+  <nav class="header__nav" aria-label="Main">
+    <a href="#about"><L t={{ ur: 'ہمارے بارے میں', en: 'About' }} /></a>
+    <a href="#services"><L t={{ ur: 'مشاورت کے شعبے', en: 'Consultations' }} /></a>
+    <a href="#visit"><L t={{ ur: 'رابطہ', en: 'Contact' }} /></a>
+    <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language / زبان تبدیل کریں">
+      <span data-l="ur">English</span><span data-l="en">اردو</span>
+    </button>
+    <a class="wa-btn" href={whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp">
+      <WhatsAppIcon size={24} />
+    </a>
+  </nav>
+</header>

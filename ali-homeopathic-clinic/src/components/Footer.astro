@@ -1,0 +1,14 @@
+---
+import L from './L.astro';
+import { site } from '../data/site.js';
+---
+<footer class="footer">
+  <div class="wrap">
+    <p><strong><L t={site.name} /></strong></p>
+    <p class="footer__note"><L t={site.disclaimer} /></p>
+    <p class="footer__note">
+      <span class="ltr">{site.doctor.registrations[0]}</span> &nbsp;|&nbsp; <span class="ltr">{site.doctor.registrations[1]}</span>
+    </p>
+    <p class="footer__note">&copy; {new Date().getFullYear()} <L t={site.name} /></p>
+  </div>
+</footer>
